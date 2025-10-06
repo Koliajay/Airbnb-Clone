@@ -1,0 +1,33 @@
+<% layout("/layout/boilerplate.ejs") %>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wanderlust</title>
+</head> -->
+<body>
+    <!-- <form  method="GET" action="/listing/new">
+        <button>create </button>
+    </form>
+     -->
+    <h3>All Listing</h3>
+   <div class="row  row-cols-lg-4 row-cols-md-2 row-cols-sm-1"  >
+    
+    <% for( let item of alllisting ) { %>
+        <a href="/listing/<%= item._id %>" style=" text-decoration: none; color: black;">
+          <div class="card col" style="width: 20rem;">
+                    <img src=<%=item.image  %> class="card-img-top" alt="..." style="height: 20rem;">
+                    <div class="card-body">
+                        <p class="card-text"><%= item.title %></p>
+                        <p class="card-text">₹ <%= item.price %> / night</p>
+                    </div>
+                    <!-- <button class="btn btn-primary"><a style="text-decoration: none; color: black;"  href="">Read More</a></button> -->
+            </div>
+        </a>
+    
+    <% } %>
+   </div>
+    
+</body>
+</html>

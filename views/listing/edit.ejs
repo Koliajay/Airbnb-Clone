@@ -1,0 +1,40 @@
+<% layout("/layout/boilerplate.ejs") %>
+<body>
+    <div class="row">
+         <div class="col-8 offset-2">
+         </br>
+                <h3>Update Details </h3>
+            <form method="POST"  action="/listing/<%= updatedlisting._id %>?_method=PUT ">
+                <div class="md-3">
+                    <label for="" class="form-label">Enter updated title</label>
+                    <input type="text" class="form-control" name="listing[title]"   value="<%= updatedlisting.title %>" id="">
+                </div>
+                <div class="md-3">
+                     <label for="" class="form-label">Enter description</label>
+                    <textarea type="text" class="form-control" name="listing[description]"  value="" id=""><%= updatedlisting.description %></textarea>
+                </div>
+                <div>
+                    <label for="" class="form-label">Enter updated image</label>
+                    <input type="text" class="form-control" name="listing[image]" value="<%= updatedlisting.image %>" id="">
+                </div>
+                <div class="row">
+                     <div class=" md-3 col-md-4">       
+                        <label for="" class="form-label">Enter update price</label>
+                        <input type="number" class="form-control" name="listing[price]" value="<%= updatedlisting.price %>" id="">
+                    </div>
+                    <div class="md-3 col-md-8">
+                        <label for="" class="form-label">Enter updated country</label>
+                        <input type="text" name="listing[country]" class="form-control" value="<%= updatedlisting.country %>" id="">
+                    </div>
+                </div>
+                <div>
+                    <label for="" class="form-label">Enter updated location</label>
+                    <input type="text" name="listing[location]" class="form-control" value="<%= updatedlisting.location %>" id="">           
+                </div>
+                </br>
+                <button class="btn btn-dark">update</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
